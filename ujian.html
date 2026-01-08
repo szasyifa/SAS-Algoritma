@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>UjianDPK</title>
+</head>
+<body>
+	<script>
+		
+		let jumlaht= parseInt(prompt("Masukan Jumlah Transaksi:"));
+		let datao= [];
+			let totalo= 0;
+            		let totalp= 0;
+            		let totalakhir= 0;
+
+		for (let i=1; i<= jumlaht; i++){
+			let nama= prompt("Masukan Nama Pelanggan :");
+			let jarak= parseInt(prompt("Masukan Jarak Tempuh (km):"));
+			let sesi= prompt("Masukan Sesi (Pagi/Siang/Malam):");
+			let cuaca= prompt("Masukan Cuaca (Hujan/Cerah/Banjir):");
+
+			let tarifperkm= 5000;
+			let tarif= jarak * tarifperkm;
+			let biayatambahan= 0;
+  			let potonganjarak= 0;
+			let potongansesi= 0;
+
+
+		if (sesi !== "Siang") {
+			if (jarak > 5 && jarak <=10) {
+				potonganjarak= (jarak - 5) * tarifperkm * 0.10;
+			 }
+			else if (jarak >10){
+				potonganjarak= (5 * tarifperkm * 0.15) + ((jarak -10) * tarifperkm * 0.20);
+			}
+		}
+			if (sesi === "Malam") {
+				potongansesi = tarif * 0.05;
+			}
+
+
+			if(cuaca === "Hujan"){
+				biayatambahan = tarif * 0.10;
+			}
+			else if(cuaca === "Banjir"){
+				biayatambahan = tarif * 0.20;
+			}
+
+			let totalpotongan = potonganjarak + potongansesi;
+			let tarifakhir = tarif - totalpotongan + biayatambahan;
+
+			totalo += totalpotongan;
+			totalp += tarifakhir;
+			totalakhir += tarifakhir;
+
+
+			datao.push({
+				nama,
+				jarak,
+				sesi,
+				cuaca,
+				tarif,
+				potonganjarak,
+				biayatambahan,
+				tarifakhir
+			});
+
+			console.log(`=== Transaksi ke-${i} ===`);
+			console.log(`Nama Pelanggan : ${nama}`);
+			console.log(`Jarak Tempuh : ${jarak} km`);
+			console.log(`Sesi Pemesanan (Pagi / Siang / Malam) : ${sesi}`);
+			console.log(`Kondisi Cuaca (Cerah / Hujan / Banjir) : ${cuaca}`);
+			console.log(`Tarif Pembayaran : Rp.${tarif}`);
+			console.log(`Total Potongan : Rp.${totalpotongan}`);
+			console.log(`Biaya Tambahan : Rp.${biayatambahan}`);
+			console.log(`Tarif Akhir : Rp.${tarifakhir}`);
+
+		}
+
+		console.log(`\n=== Rekap Akhir Ojol ===`);
+		console.log(`Total Order : ${jumlaht}`);
+		console.log(`Total Potongan : Rp.${totalo}`);
+		console.log(`Total Pendapatan : Rp.${totalp}`);
+		console.log(`Rata-rata Tarif Akhir : Rp.${totalakhir / jumlaht}`);
+
+
+
+
+		
+	</script>
+</body>
+</html>
